@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BeanX - Monetize Your Short Videos</title>
+    <script>
+      // Simple password protection
+      (function() {
+        // Skip password protection on localhost or if already authenticated
+        if (window.location.hostname === 'localhost' || 
+            window.location.hostname === '127.0.0.1' ||
+            sessionStorage.getItem('beanx_authenticated') === 'true') {
+          return;
+        }
+        
+        const password = 'beanx2025'; // Change this to your desired password
+        let userInput = prompt('This site is under development. Please enter the password:');
+        
+        if (userInput !== password) {
+          // If password is incorrect, show a message and reload
+          alert('Incorrect password. Access denied.');
+          window.location.reload();
+        } else {
+          // Store authentication in session storage
+          sessionStorage.setItem('beanx_authenticated', 'true');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

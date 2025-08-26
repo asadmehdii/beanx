@@ -1,0 +1,20 @@
+# Railway configuration file
+
+[build]
+buildCommand = "cd server && npm install && npm run build"
+
+[deploy]
+startCommand = "cd server && npm run start:prod"
+healthcheckPath = "/healthz"
+protocol = "http"
+timeout = 30
+
+# Environment variables will be set in the Railway dashboard
+# Required variables:
+# - DATABASE_URL: PostgreSQL connection string
+# - SESSION_SECRET: Secret for session encryption
+# - AWS_ACCESS_KEY_ID: AWS access key for S3 storage
+# - AWS_SECRET_ACCESS_KEY: AWS secret access key for S3 storage
+# - AWS_REGION: AWS region for S3 storage
+# - AWS_BUCKET_NAME: AWS S3 bucket name
+# - GEMINI_API_KEY: Google Gemini API key

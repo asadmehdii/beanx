@@ -1,0 +1,612 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-gray-900;
+  }
+
+  html {
+    color-scheme: light dark;
+  }
+  
+  html.dark {
+    color: rgb(229, 231, 235); /* Light gray text */
+    color-scheme: dark;
+    background-color: rgb(17, 24, 39); /* Match body background color */
+  }
+
+  html.dark * {
+    color-scheme: dark;
+  }
+
+  /* Ensure all elements in dark mode have appropriate color */
+  html.dark * {
+    color: rgb(209, 213, 219); /* Light gray text */
+  }
+
+  /* Override text colors for specific elements in dark mode */
+  html.dark h1,
+  html.dark h2,
+  html.dark h3,
+  html.dark h4,
+  html.dark h5,
+  html.dark h6 {
+    color: white;
+  }
+
+  html.dark a {
+    color: #1e96fc; /* Brand blue */
+  }
+
+  html.dark .text-brand-blue,
+  html.dark a:hover {
+    color: #4ae0ff; /* Cyan */
+  }
+
+  /* Ensure input text is visible */
+  html.dark input,
+  html.dark textarea,
+  html.dark select {
+    color: rgb(229, 231, 235);
+    background-color: rgba(17, 24, 39, 0.8);
+  }
+  
+  /* Fix for shadcn components */
+  html.dark [data-radix-popper-content-wrapper] * {
+    color: inherit;
+  }
+  
+  /* Preserve button text color */
+  html.dark button,
+  html.dark .btn,
+  html.dark [role="button"] {
+    color: inherit;
+  }
+  
+  /* Ensure primary buttons have white text */
+  html.dark .bg-brand-blue,
+  html.dark .btn-brand {
+    color: white;
+  }
+
+  body {
+    /* Replace bg-background with a defined Tailwind class (using bg-gray-900) */
+    @apply font-sans antialiased text-gray-200 bg-gray-900;
+  }
+
+  /* Modern heading styles with gradient text for emphasis */
+  h1 {
+    @apply font-bold text-3xl md:text-4xl tracking-tight;
+    background: linear-gradient(to right, #4ae0ff, #1e96fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Fallback for h1 in case gradient text isn't rendering properly */
+  html.dark h1:not([class*="prose"]) {
+    color: white !important;
+    text-shadow: 0 0 8px rgba(74, 224, 255, 0.5);
+  }
+
+  h2, h3, h4, h5, h6 {
+    @apply font-bold text-white;
+  }
+
+  /* Link styling */
+  a {
+    @apply transition-colors duration-200 text-brand-blue hover:text-cyan-300;
+  }
+
+  /* Button styling */
+  button, .btn {
+    @apply transition-all duration-200;
+  }
+
+  /* Card styling with subtle hover effect */
+  .card {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+
+  /* Improved paragraph contrast */
+  p {
+    @apply text-gray-300;
+  }
+
+  /* Enhanced table styling */
+  table {
+    @apply w-full border-separate border-spacing-0;
+  }
+
+  table th {
+    @apply text-left py-3 px-4 bg-gray-900 text-gray-200 font-semibold border-b border-gray-800;
+  }
+
+  table td {
+    @apply py-3 px-4 border-b border-gray-800 text-gray-300;
+  }
+
+  table tr:hover td {
+    @apply bg-gray-800 bg-opacity-50;
+  }
+}
+
+@layer components {
+  /* Optimized glow hover effect - only use opacity, transform, and box-shadow for performance */
+  .glow-hover {
+    @apply transition-[opacity,transform,box-shadow] duration-200;
+  }
+  
+  .glow-hover:hover {
+    @apply translate-y-[-1px] shadow-md;
+    box-shadow: 0 0 12px rgba(0, 208, 255, 0.15);
+  }
+  
+  /* Soft shadow classes */
+  .shadow-soft {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .shadow-soft-lg {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1), 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+  
+  /* Performance optimized card with subtle hover effect */
+  .card-hover {
+    @apply rounded-2xl transition-[transform,box-shadow] duration-200 will-change-[transform,box-shadow];
+  }
+  
+  .card-hover:hover {
+    @apply translate-y-[-2px];
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Animated background for landing page */
+  .animated-bg {
+    background: linear-gradient(125deg, rgba(0,208,255,0.05) 0%, rgba(10,64,200,0.08) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .animated-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(125deg, 
+      rgba(0, 64, 128, 0.05) 0%, 
+      rgba(0, 128, 255, 0.08) 25%, 
+      rgba(64, 0, 128, 0.08) 50%, 
+      rgba(0, 64, 128, 0.05) 75%, 
+      rgba(0, 128, 255, 0.08) 100%);
+    background-size: 400% 400%;
+    opacity: 0.8;
+    z-index: 0;
+    animation: gradientFlow 15s ease infinite;
+  }
+  
+  .animated-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(0, 208, 255, 0.1) 0%, rgba(0, 0, 0, 0) 60%);
+    z-index: 1;
+    animation: pulseGlow 8s ease-in-out infinite;
+  }
+
+  /* Floating elements for animated background */
+  .animated-bg .floating-element {
+    display: none;
+  }
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateY(-10px) scale(1.05);
+  }
+}
+
+@keyframes float1 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(20px, -20px) scale(1.1);
+  }
+}
+
+@keyframes float2 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-15px, 15px) scale(0.9);
+  }
+}
+
+@keyframes float3 {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  50% {
+    transform: translate(10px, -10px) rotate(10deg);
+  }
+}
+
+/* Custom utility classes */
+.bg-brand-blue {
+  background-color: #1e96fc; /* Brand blue */
+}
+
+.text-brand-blue {
+  color: #1e96fc; /* Brand blue */
+}
+
+.border-brand-blue {
+  border-color: #1e96fc; /* Brand blue */
+}
+
+.hover-brand-blue:hover {
+  color: #4ae0ff;
+}
+
+.btn-brand {
+  @apply bg-brand-blue text-white hover:bg-opacity-90;
+}
+
+/* Improved gradient backgrounds */
+.bg-gradient-brand {
+  background: linear-gradient(135deg, #1e96fc, #4ae0ff);
+}
+
+/* Enhanced glass effect with modern borders */
+.glass-effect {
+  @apply bg-black bg-opacity-30 backdrop-blur-lg 
+    border border-gray-800 shadow-inner shadow-cyan-900/10;
+}
+
+/* Dark glass variation */
+.glass-effect-dark {
+  @apply bg-black bg-opacity-50 backdrop-blur-lg 
+    border border-gray-900 shadow-inner shadow-cyan-900/5;
+}
+
+/* Accent border for important elements */
+.accent-border {
+  @apply border border-gray-800 border-b-2;
+  border-bottom-color: #1e96fc;
+}
+
+/* Animated gradient text */
+.gradient-text {
+  background: linear-gradient(to right, #4ae0ff, #1e96fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow effect for buttons and important elements */
+.glow-effect {
+  box-shadow: 0 0 15px -2px rgba(30, 150, 252, 0.3);
+}
+
+.glow-effect:hover {
+  box-shadow: 0 0 20px -1px rgba(30, 150, 252, 0.5);
+}
+
+/* Neon border effect */
+.neon-border {
+  box-shadow: inset 0 0 0 1px rgba(74, 224, 255, 0.2), 
+              0 0 10px rgba(30, 150, 252, 0.15);
+  border: 1px solid rgba(30, 150, 252, 0.3);
+}
+
+/* Dark card with gradient border */
+.dark-card {
+  @apply bg-gray-900 bg-opacity-70 rounded-lg p-5
+    border border-gray-800 shadow-md;
+  background-image: linear-gradient(to bottom, rgba(30, 30, 30, 0.8), rgba(15, 15, 15, 0.9));
+}
+
+/* Standard box styling to replace white boxes */
+.dark-box {
+  @apply bg-gray-900 bg-opacity-90 text-gray-200 
+    border border-gray-800 rounded-lg;
+}
+
+/* Typography overrides for dark theme */
+.prose {
+  @apply text-gray-300;
+}
+
+.prose h1, 
+.prose h2, 
+.prose h3, 
+.prose h4, 
+.prose h5, 
+.prose h6 {
+  @apply text-white font-bold;
+}
+
+.prose h2 {
+  @apply border-b border-gray-800 pb-2;
+}
+
+.prose a {
+  @apply text-brand-blue no-underline hover:text-cyan-300;
+}
+
+.prose strong {
+  @apply text-white font-semibold;
+}
+
+.prose blockquote {
+  @apply border-l-4 border-brand-blue bg-black bg-opacity-30 px-4 py-2 my-4;
+}
+
+.prose ul li::before {
+  @apply text-brand-blue;
+}
+
+/* New Footer Component Styles */
+.footer-container {
+  background-color: transparent;  /* Use transparent background to adapt to parent */
+  position: relative;             /* For proper stacking context */
+  z-index: 10;                    /* Ensure footer content is above background */
+  width: 100%;
+}
+
+.footer-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Dark theme specific footer overrides */
+html.dark .footer-container {
+  background-color: rgba(17, 24, 39, 0.7);  /* Dark semi-transparent background */
+  backdrop-filter: blur(5px);               /* Subtle blur effect for depth */
+}
+
+/* Footer Page Layout Styles */
+.footer-page-layout {
+  background: linear-gradient(to bottom, #111827, #1f2937);  /* Gradient from darker to slightly lighter */
+  position: relative;
+}
+
+.footer-page-layout::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(30, 150, 252, 0.05) 0%, transparent 25%),
+    radial-gradient(circle at 80% 80%, rgba(74, 224, 255, 0.05) 0%, transparent 25%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.footer-page-content {
+  background-color: rgba(31, 41, 55, 0.7);  /* Lighter gray with transparency */
+  backdrop-filter: blur(8px);               /* Subtle blur for depth */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 1;
+}
+
+/* --- BeanX Modern Neon & Micro-Animation Effects --- */
+@layer utilities {
+  /* Neon blue palette */
+  .beanx-blue {
+    --beanx-blue: #00f6ff;
+    --beanx-blue-glow: 0 0 12px 2px #00f6ff99;
+  }
+
+  /* Rounded glow effect for cards */
+  .rounded-glow {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .rounded-glow::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -2px;
+    border-radius: 18px;
+    background: transparent;
+    transition: all 0.5s ease-in-out;
+  }
+  
+  .rounded-glow:hover::before {
+    box-shadow: 0 0 25px 8px rgba(0, 246, 255, 0.4), 0 0 45px 18px rgba(0, 246, 255, 0.2);
+  }
+
+  /* Card border-glow animation */
+  @keyframes beanx-glow {
+    0% {
+      box-shadow: 0 0 12px 4px rgba(0, 246, 255, 0.15), 0 0 20px 6px rgba(0, 246, 255, 0.1);
+      border-color: rgba(34, 43, 58, 0.8);
+    }
+    25% {
+      box-shadow: 0 0 16px 5px rgba(0, 246, 255, 0.3), 0 0 30px 10px rgba(0, 246, 255, 0.15);
+      border-color: rgba(0, 246, 255, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 20px 6px rgba(0, 246, 255, 0.6), 0 0 40px 15px rgba(0, 246, 255, 0.25);
+      border-color: rgba(0, 246, 255, 0.8);
+    }
+    75% {
+      box-shadow: 0 0 16px 5px rgba(0, 246, 255, 0.3), 0 0 30px 10px rgba(0, 246, 255, 0.15);
+      border-color: rgba(0, 246, 255, 0.4);
+    }
+    100% {
+      box-shadow: 0 0 12px 4px rgba(0, 246, 255, 0.15), 0 0 20px 6px rgba(0, 246, 255, 0.1);
+      border-color: rgba(34, 43, 58, 0.8);
+    }
+  }
+  
+  .modern-card {
+    @apply bg-gray-900 border border-gray-800 transition-all duration-300;
+    border-radius: 16px;
+    animation: beanx-glow 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    animation-play-state: paused;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .modern-card:hover,
+  .modern-card:focus-visible {
+    animation-play-state: running;
+    border-color: rgba(0, 246, 255, 0.8);
+    box-shadow: 0 0 25px 8px rgba(0, 246, 255, 0.5), 0 0 45px 18px rgba(0, 246, 255, 0.2);
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .modern-card, .modern-card:hover, .modern-card:focus-visible {
+      animation: none !important;
+      box-shadow: none !important;
+    }
+  }
+
+  /* Neon button pulse */
+  .modern-btn {
+    @apply bg-brand-blue text-white rounded-lg px-4 py-2 font-semibold shadow-md transition-all duration-200;
+    box-shadow: 0 0 0 0 #00f6ff;
+  }
+  .modern-btn:hover, .modern-btn:focus-visible {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 0 16px 2px #00f6ffcc, 0 0 32px 8px #00f6ff44;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .modern-btn, .modern-btn:hover, .modern-btn:focus-visible {
+      transform: none !important;
+      box-shadow: none !important;
+    }
+  }
+
+  /* Dashboard stat tile glass + neon inner glow */
+  .modern-tile {
+    @apply rounded-xl p-6;
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(6px);
+    box-shadow: inset 0 0 8px #00f6ff55;
+    border: 1.5px solid #222b3a;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .modern-tile {
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+    }
+  }
+
+  /* Upload dropzone: animated cloud + neon border on drag */
+  .modern-dropzone {
+    @apply border-2 border-dotted border-gray-700 rounded-xl flex flex-col items-center justify-center p-8 transition-all duration-300;
+    background: rgba(13,17,23,0.85);
+    position: relative;
+  }
+  .modern-dropzone.dragover {
+    border-color: #00f6ff;
+    box-shadow: 0 0 24px 4px #00f6ffcc;
+  }
+  .modern-dropzone .cloud-anim {
+    stroke: #00f6ff;
+    stroke-width: 2.5;
+    stroke-dasharray: 60;
+    stroke-dashoffset: 0;
+    animation: cloud-dash 2.5s linear infinite;
+  }
+  @keyframes cloud-dash {
+    0% { stroke-dashoffset: 60; }
+    100% { stroke-dashoffset: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .modern-dropzone .cloud-anim {
+      animation: none !important;
+    }
+  }
+
+  /* Section titles (H1): neon glow + shimmer */
+  .modern-title {
+    @apply text-4xl md:text-5xl font-bold text-white tracking-tight;
+    text-shadow: 0 0 16px #00f6ffcc, 0 0 2px #00f6ff;
+    position: relative;
+    overflow: hidden;
+  }
+  .modern-title::after {
+    content: "";
+    position: absolute;
+    left: -50%;
+    top: 0;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent 40%, #00f6ff44 60%, transparent 80%);
+    opacity: 0.8;
+    pointer-events: none;
+    animation: shimmer 3.5s linear infinite;
+  }
+  @keyframes shimmer {
+    0% { left: -50%; opacity: 0.8; }
+    60% { left: 100%; opacity: 1; }
+    100% { left: 100%; opacity: 0.8; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .modern-title::after {
+      animation: none !important;
+    }
+  }
+}
+
+/* Brand card hover effect */
+.brand-card-hover {
+  transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+.brand-card-hover:hover {
+  transform: scale(1.015);
+  border-color: #00CFFF !important;
+  box-shadow: 0 0 4px rgba(0, 207, 255, 0.4);
+}
+
+/* Force rounded on any residual button elements */
+button, [role="button"], .btn, .button, .shadcn-button {
+  border-radius: 9999px !important;
+}
+
+/* Disable any glow/shadow (including custom card effects) */
+.no-glow,
+.no-glow:hover {
+  box-shadow: none !important;
+}
+.no-glow::before,
+.no-glow:hover::before {
+  box-shadow: none !important;
+}
+.no-glow {
+  animation: none !important;
+}

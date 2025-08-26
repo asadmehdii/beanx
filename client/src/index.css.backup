@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    /* Updated background with a light blue gradient */
+    @apply font-sans antialiased text-gray-900;
+    background: linear-gradient(to bottom, #f0f9ff, #ffffff);
+  }
+  
+  /* Modern heading styles */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold text-gray-900;
+  }
+  
+  /* Link styling */
+  a {
+    @apply transition-colors duration-200;
+  }
+  
+  /* Button styling */
+  button, .btn {
+    @apply transition-all duration-200;
+  }
+}
+
+/* Custom utility classes */
+.bg-brand-blue {
+  background-color: #0ea5e9; /* Light blue color */
+}
+
+.text-brand-blue {
+  color: #0ea5e9; /* Light blue color */
+}
+
+.hover-brand-blue:hover {
+  color: #0ea5e9;
+}
+
+.btn-brand {
+  @apply bg-brand-blue text-white hover:bg-opacity-90;
+}
