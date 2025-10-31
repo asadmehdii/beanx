@@ -266,6 +266,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Add global error handler to ensure all API errors return JSON
   app.use(errorHandler);
 
+  // Root route handler
+  app.get('/', (req, res) => {
+    res.json({
+      message: 'Beanx API Server',
+      status: 'running',
+      timestamp: new Date().toISOString(),
+      version: '1.0.0',
+      endpoints: {
+        health: '/api/health',
+        auth: '/api/auth',
+        videos: '/api/videos',
+        brands: '/api/brands',
+        earnings: '/api/earnings',
+        admin: '/api/admin'
+      }
+    });
+  });
+
   // Health check endpoint for Railway
   app.get('/api/health', (req, res) => {
     res.status(200).json({

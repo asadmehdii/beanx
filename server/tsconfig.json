@@ -10,6 +10,9 @@
     "outDir": "dist",
     "resolveJsonModule": true,
     "baseUrl": ".",
+    "paths": {
+      "@shared/*": ["../shared/*"]
+    },
     "allowImportingTsExtensions": false,
     "moduleDetection": "force",
     "incremental": true,
@@ -20,12 +23,12 @@
     "removeComments": true
   },
   "include": [
-    "**/*.ts",
-    "../shared/**/*.ts"
+    "**/*.ts"
   ],
   "exclude": [
     "node_modules",
     "dist",
-    "vite.ts"
+    "vite.ts",
+    "../shared/**/*.ts"
   ]
 } 

@@ -10,7 +10,7 @@ import * as nodeCron from 'node-cron';
 dotenv.config();
 
 import { registerRoutes } from "./routes.js";
-
+import path from 'path';
 import { pool } from "./db.js"
 import { getAllBrands, getBrandById } from './routes/brands.js';
 // Import routes
@@ -244,7 +244,26 @@ const initializeCronJobs = () => {
       throw err;
     });
 
-    // Static file serving setup removed for Railway deployment
+    // importantly only setup vite in development and after
+    // setting up all the other routes so the catch-all route
+    // doesn't interfere with the other routes
+    if (app.get("env") === "development") {
+      console.log(`${new Date().toISOString()} [express] Development mode - Vite setup skipped`);
+    } else {
+      console.log(`${new Date().toISOString()} [express] Setting up static file serving`);
+      
+      // Add static file serving for frontend - serve from dist directory
+     // Add static file serving for frontend - serve from dist directory
+app.use(express.static(path.join(process.cwd(), '../dist')));
+
+// Serve index.html for all non-API routes (SPA routing)
+app.get('*', (req, res) => {
+  if (!req.path.startsWith('/api')) {
+    res.sendFile(path.join(process.cwd(), '../dist', 'index.html'));
+  }
+});
+      console.log(`${new Date().toISOString()} [express] Static file serving setup complete`);
+    }
 
     // Start the server
     server.listen({

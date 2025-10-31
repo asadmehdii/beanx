@@ -1,8 +1,11 @@
+[variables]
+NODE_ENV = "production"
+
 [phases.setup]
-nixPkgs = ['nodejs_22', 'npm']
+nixPkgs = ['nodejs_22', 'npm', 'ffmpeg']
 
 [phases.build]
-cmds = ['cd server && npm install', 'cd server && npm run build']
+cmds = ['npm install', 'npm run build']
 
 [start]
-cmd = 'cd server && npm run start:prod' 
+cmd = 'tsx server/index.ts'

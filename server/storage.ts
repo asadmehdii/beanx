@@ -784,7 +784,7 @@ export class DatabaseStorage implements IStorage {
         FROM brands
         WHERE 
           -- Marques sans catégorie (accessibles à tous)
-          category IS NULL OR category = '' OR
+          (category IS NULL OR category = '' OR category = '') OR
           -- Marques correspondant à la catégorie de l'utilisateur (insensible à la casse)
           (${userCategory} IS NOT NULL AND LOWER(category) = ${userCategory})
       `);
